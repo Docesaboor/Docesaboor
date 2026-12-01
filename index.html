@@ -1,1120 +1,412 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce Sabor · Cardápio Digital</title>
+<meta name="description" content="Cardápio digital da Doce Sabor – Confeitaria por Elizângela Freitas. Bolos, docinhos e momentos especiais.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#f8f2ea; --creme2:#efe5d8; --chocolate:#4a2518; --choco2:#6b3a26;
+    --salvia:#7d8b6a; --salvia-claro:#dfe3d3; --dourado:#c49a6c; --branco:#fffdf9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Lato',sans-serif;background:var(--creme);color:var(--chocolate);line-height:1.5;padding-bottom:90px}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.1}
+  .script{font-family:'Great Vibes',cursive;color:var(--salvia);font-weight:400}
+  img{max-width:100%;display:block}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  header{text-align:center;padding:28px 18px 10px;background:linear-gradient(180deg,var(--salvia-claro),var(--creme))}
+  header .logo{width:190px;height:190px;border-radius:50%;object-fit:cover;margin:0 auto;box-shadow:0 6px 24px rgba(74,37,24,.15)}
+  header h1{font-size:3rem;margin-top:14px}
+  header h1 .script{display:block;font-size:2.6rem;margin-top:-6px}
+  header p.tag{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;margin-top:8px}
+  .hero{border-radius:22px;overflow:hidden;margin:20px auto 0;max-width:520px;box-shadow:0 10px 30px rgba(74,37,24,.15)}
+  .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;border:none;cursor:pointer;font-family:inherit}
+  .btn-wpp{background:#25a35a;color:#fff}
+  .btn-insta{background:var(--branco);color:var(--chocolate);border:1px solid var(--dourado)}
+  .btn svg{width:18px;height:18px;fill:currentColor}
 
-  <meta
-    name="description"
-    content="Cardápio Digital Doce Sabor - Confeitaria por Elizângela Freitas"
-  >
+  nav{position:sticky;top:0;z-index:10;background:rgba(248,242,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--creme2)}
+  nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--chocolate);background:var(--branco);border:1px solid var(--creme2);padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:700}
+  nav a:hover{background:var(--salvia-claro)}
 
-  <meta name="theme-color" content="#7A816B">
+  section{padding:34px 0 8px}
+  .titulo{text-align:center;margin-bottom:18px}
+  .titulo h2{font-size:2.3rem}
+  .titulo h2 .script{font-size:2.4rem}
+  .titulo p{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--choco2)}
 
-  <title>Doce Sabor | Cardápio Digital</title>
+  .card{background:var(--branco);border-radius:20px;box-shadow:0 4px 18px rgba(74,37,24,.08);overflow:hidden;margin-bottom:18px;display:grid;grid-template-columns:1fr}
+  .card .foto{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .card .corpo{padding:18px}
+  .card h3{font-size:1.7rem}
+  .card .sub{letter-spacing:.15em;text-transform:uppercase;font-size:.72rem;color:var(--salvia);font-weight:700;margin-bottom:10px}
+  @media(min-width:700px){
+    .card{grid-template-columns:260px 1fr}
+    .card .foto{aspect-ratio:auto;height:100%}
+  }
 
-  <!-- FONTES -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--creme2)}
+  .linha:last-child{border-bottom:none}
+  .linha .desc{font-weight:700}
+  .linha .desc small{display:block;font-weight:400;color:var(--choco2);font-size:.82rem}
+  .preco{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;white-space:nowrap}
+  .add{background:var(--salvia);color:#fff;border:none;border-radius:999px;width:34px;height:34px;font-size:1.3rem;cursor:pointer;flex-shrink:0}
+  .add:hover{background:var(--chocolate)}
+  .direita{display:flex;align-items:center;gap:10px}
+  .selo{display:inline-block;background:var(--salvia-claro);color:var(--chocolate);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700;margin-top:8px}
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+  .sabores{columns:1;column-gap:24px}
+  @media(min-width:700px){.sabores{columns:2}}
+  .sabores li{list-style:none;break-inside:avoid;padding:6px 0;border-bottom:1px dashed var(--creme2);font-size:.95rem}
+  .sabores li b{color:var(--dourado);margin-right:8px;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+  .lista-docinhos{columns:2;font-size:.95rem;margin:6px 0 10px}
+  .lista-docinhos li{list-style:none;padding:2px 0}
+  .lista-docinhos li::before{content:"♥ ";color:var(--dourado)}
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(min-width:700px){.grade{grid-template-columns:repeat(4,1fr)}}
+  .mini{background:var(--branco);border-radius:18px;box-shadow:0 4px 18px rgba(74,37,24,.08);text-align:center;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+  .mini h3{font-size:1.25rem}
+  .mini small{text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;color:var(--choco2)}
+
+  .info{display:grid;gap:12px}
+  .info div{background:var(--branco);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 18px rgba(74,37,24,.06)}
+  .info .ic{font-size:1.6rem}
+  .aviso{background:var(--creme2)!important;font-size:.9rem}
+
+  footer{text-align:center;padding:30px 18px 20px;font-size:.85rem}
+  footer .script{font-size:2.2rem;display:block}
+
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--chocolate);color:#fff;padding:12px 18px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -4px 20px rgba(0,0,0,.2)}
+  .barra.on{display:flex}
+  .barra .btn{background:#25a35a;color:#fff}
+  .modal{position:fixed;inset:0;background:rgba(40,20,12,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+  .modal.on{display:flex}
+  .caixa{background:var(--creme);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:22px 20px 26px}
+  @media(min-width:600px){.modal{align-items:center}.caixa{border-radius:24px}}
+  .caixa h3{font-size:1.8rem;margin-bottom:6px}
+  .fechar{float:right;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--chocolate)}
+  label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+  select,input,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--dourado);background:var(--branco);font-family:inherit;font-size:1rem;color:var(--chocolate)}
+  .item-carrinho{background:var(--branco);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.92rem}
+  .item-carrinho button{background:none;border:none;color:#b04a3a;font-weight:700;cursor:pointer}
+  .total{display:flex;justify-content:space-between;font-weight:700;margin-top:14px;font-size:1.1rem}
+  .obs{font-size:.8rem;color:var(--choco2);margin-top:8px}
+  .acoes{display:flex;gap:10px;margin-top:18px}
+  .acoes .btn{flex:1;justify-content:center}
+  .btn-sec{background:var(--salvia-claro);color:var(--chocolate)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .chips label{margin:0;font-weight:400;background:var(--branco);border:1px solid var(--creme2);border-radius:999px;padding:5px 10px;font-size:.85rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+  .chips input{width:auto}
+</style>
 </head>
-
 <body>
 
-  <!-- =========================
-       CABEÇALHO
-  ========================== -->
-  <header class="header">
+<header>
+  <img class="logo" src="img/logo.jpg" alt="Logo Doce Sabor – Confeitaria por Elizângela Freitas">
+  <h1>Cardápio <span class="script">Digital</span></h1>
+  <p class="tag">Bolos, docinhos e momentos especiais</p>
+  <div class="social">
+    <a class="btn btn-wpp" id="lnkWpp" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.2 1.4z"/></svg>
+      (31) 99940-8195
+    </a>
+    <a class="btn btn-insta" href="https://instagram.com/elizangela_freitas_doce_sabor_" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.4 2 7.1C1.9 8.8 1.9 13.6 2 15.3c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.2-1.7.2-6.5.1-8.2zm-2.2 10a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4A3.3 3.3 0 0 1 4.3 17c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.8-.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8z"/></svg>
+      Instagram
+    </a>
+  </div>
+  <div class="hero"><img src="img/hero.jpg" alt="Bolo com cobertura de chocolate e brigadeiros"></div>
+</header>
 
-    <div class="container header-container">
+<nav><div class="wrap">
+  <a href="#bolos">Bolos</a>
+  <a href="#sabores">Sabores</a>
+  <a href="#docinhos">Docinhos</a>
+  <a href="#outras">Outras delícias</a>
+  <a href="#info">Informações</a>
+</div></nav>
 
-      <a href="#inicio" class="logo-area">
+<main class="wrap">
 
-        <img
-          src="assets/logo.png"
-          alt="Logo Doce Sabor"
-          class="logo"
-        >
+  <section id="bolos">
+    <div class="titulo"><h2>Bolos <span class="script">&amp;</span> Preços</h2><p>Sabores que celebram a vida</p></div>
+    <div id="listaBolos"></div>
+  </section>
 
-        <div class="logo-texto">
-          <strong>Doce Sabor</strong>
-          <span>Confeitaria por Elizângela Freitas</span>
-        </div>
-
-      </a>
-
-
-      <button
-        class="menu-mobile"
-        id="menuMobile"
-        aria-label="Abrir menu"
-      >
-        ☰
-      </button>
-
-
-      <nav class="menu" id="menu">
-
-        <a href="#inicio">
-          Início
-        </a>
-
-        <a href="#bolos">
-          Bolos
-        </a>
-
-        <a href="#sabores">
-          Sabores
-        </a>
-
-        <a href="#docinhos">
-          Docinhos
-        </a>
-
-        <a href="#informacoes">
-          Informações
-        </a>
-
-        <a
-          href="https://wa.me/5531999408195"
-          target="_blank"
-          class="botao-menu"
-        >
-          Fazer pedido
-        </a>
-
-      </nav>
-
+  <section id="sabores">
+    <div class="titulo"><h2>Sabores</h2><p>3 camadas de massa e 2 de recheio</p></div>
+    <div class="card">
+      <img class="foto" src="img/fatia.jpg" alt="Fatia de bolo de chocolate com morango">
+      <div class="corpo">
+        <h3>Tradicionais</h3>
+        <ul class="sabores" id="sabTrad"></ul>
+      </div>
     </div>
-
-  </header>
-
-
-
-  <main>
-
-    <!-- =========================
-         INÍCIO / HERO
-    ========================== -->
-    <section
-      class="hero"
-      id="inicio"
-    >
-
-      <div class="container hero-container">
-
-        <div class="hero-conteudo">
-
-          <span class="subtitulo">
-            Mais que doces, momentos especiais
-          </span>
-
-          <h1>
-            Cardápio
-            <em>Digital</em>
-          </h1>
-
-          <p>
-            Bolos, docinhos e sabores preparados
-            com carinho para tornar cada momento
-            ainda mais especial.
-          </p>
-
-
-          <div class="hero-botoes">
-
-            <a
-              href="#bolos"
-              class="botao botao-principal"
-            >
-              Ver cardápio
-            </a>
-
-
-            <a
-              href="https://wa.me/5531999408195?text=Olá!%20Vi%20o%20cardápio%20da%20Doce%20Sabor%20e%20gostaria%20de%20fazer%20uma%20encomenda."
-              target="_blank"
-              class="botao botao-secundario"
-            >
-              Fazer encomenda
-            </a>
-
-          </div>
-
-        </div>
-
-
-        <div class="hero-imagem">
-
-          <img
-            src="assets/capa-cardapio.png"
-            alt="Cardápio Digital Doce Sabor"
-          >
-
-        </div>
-
+    <div class="card" style="grid-template-columns:1fr">
+      <div class="corpo">
+        <h3>Nobres</h3>
+        <ul class="sabores" id="sabNob"></ul>
+        <span class="selo">Recheios com Nutella e nozes possuem acréscimo no valor</span>
       </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         ATALHOS
-    ========================== -->
-    <section class="atalhos">
-
-      <div class="container atalhos-container">
-
-        <a href="#bolos">
-          <span>🎂</span>
-          Bolos
-        </a>
-
-        <a href="#sabores">
-          <span>🍰</span>
-          Sabores
-        </a>
-
-        <a href="#docinhos">
-          <span>🍬</span>
-          Docinhos
-        </a>
-
-        <a href="#extras">
-          <span>🧁</span>
-          Outras Delícias
-        </a>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         BOLOS
-    ========================== -->
-    <section
-      class="secao"
-      id="bolos"
-    >
-
-      <div class="container">
-
-        <div class="titulo-secao">
-
-          <span>
-            Sabores que celebram a vida
-          </span>
-
-          <h2>
-            Bolos & Preços
-          </h2>
-
-          <p>
-            Escolha o tamanho ideal para sua celebração.
-          </p>
-
-        </div>
-
-
-
-        <div class="grid-bolos">
-
-          <!-- TRADICIONAIS -->
-          <article class="card">
-
-            <div class="card-titulo">
-              <h3>Bolos Redondos</h3>
-              <span>Sabores Tradicionais</span>
-            </div>
-
-            <div class="tabela">
-
-              <div class="linha cabecalho">
-                <span>Fatias</span>
-                <span>Aro</span>
-                <span>Preço</span>
-              </div>
-
-              <div class="linha">
-                <span>15</span>
-                <span>15 cm</span>
-                <strong>R$ 165,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>25</span>
-                <span>20 cm</span>
-                <strong>R$ 220,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>40</span>
-                <span>25 cm</span>
-                <strong>R$ 270,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>60</span>
-                <span>30 cm</span>
-                <strong>R$ 375,00</strong>
-              </div>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- NOBRES -->
-          <article class="card">
-
-            <div class="card-titulo">
-              <h3>Bolos Redondos</h3>
-              <span>Sabores Nobres</span>
-            </div>
-
-
-            <div class="tabela">
-
-              <div class="linha cabecalho">
-                <span>Fatias</span>
-                <span>Aro</span>
-                <span>Preço</span>
-              </div>
-
-              <div class="linha">
-                <span>15</span>
-                <span>15 cm</span>
-                <strong>R$ 180,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>25</span>
-                <span>20 cm</span>
-                <strong>R$ 250,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>40</span>
-                <span>25 cm</span>
-                <strong>R$ 310,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>60</span>
-                <span>30 cm</span>
-                <strong>R$ 430,00</strong>
-              </div>
-
-            </div>
-
-
-            <div class="aviso">
-              ♥ Valor incluso com tema
-            </div>
-
-          </article>
-
-
-
-          <!-- RETANGULARES -->
-          <article class="card">
-
-            <div class="card-titulo">
-              <h3>Bolos Retangulares</h3>
-              <span>Sabores Tradicionais</span>
-            </div>
-
-
-            <div class="tabela duas-colunas">
-
-              <div class="linha cabecalho">
-                <span>Fatias</span>
-                <span>Preço</span>
-              </div>
-
-              <div class="linha">
-                <span>8 a 10</span>
-                <strong>R$ 100,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>20 a 30</span>
-                <strong>R$ 230,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>40 a 50</span>
-                <strong>R$ 300,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>80 a 100</span>
-                <strong>R$ 530,00</strong>
-              </div>
-
-            </div>
-
-
-            <div class="aviso">
-              Com tema + R$ 20,00
-            </div>
-
-          </article>
-
-
-
-          <!-- BOLO DE ANDAR -->
-          <article class="card destaque">
-
-            <div class="card-titulo">
-              <h3>Bolo de Andar</h3>
-              <span>
-                Para grandes celebrações
-              </span>
-            </div>
-
-
-            <div class="tabela duas-colunas">
-
-              <div class="linha cabecalho">
-                <span>Pessoas</span>
-                <span>Preço</span>
-              </div>
-
-              <div class="linha">
-                <span>40 pessoas</span>
-                <strong>R$ 350,00</strong>
-              </div>
-
-              <div class="linha">
-                <span>60 pessoas</span>
-                <strong>R$ 460,00</strong>
-              </div>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         SABORES
-    ========================== -->
-    <section
-      class="secao secao-clara"
-      id="sabores"
-    >
-
-      <div class="container">
-
-        <div class="titulo-secao">
-
-          <span>
-            3 camadas de massa e 2 de recheio
-          </span>
-
-          <h2>
-            Sabores
-          </h2>
-
-          <p>
-            Escolha sua combinação favorita.
-          </p>
-
-        </div>
-
-
-        <div class="grid-sabores">
-
-          <!-- SABORES TRADICIONAIS -->
-          <article class="card sabores-card">
-
-            <h3>
-              Tradicionais
-            </h3>
-
-            <ol>
-
-              <li>Leite Ninho com Morango</li>
-
-              <li>
-                Cocada com Mousse Branco e Abacaxi
-              </li>
-
-              <li>
-                Leite Ninho com 2 recheios de Mousse de Ninho
-              </li>
-
-              <li>
-                Brigadeiro Branco com Mousse e Morango
-              </li>
-
-              <li>
-                Brigadeiro Preto com Mousse de Chocolate
-              </li>
-
-              <li>
-                Napolitano
-                <small>
-                  Mousse de Morango e Mousse de Ninho
-                </small>
-              </li>
-
-              <li>
-                Prestígio
-                <small>
-                  Cocada com Mousse de Chocolate
-                </small>
-              </li>
-
-              <li>
-                Leite Ninho com Brigadeiro Preto e Morango
-              </li>
-
-              <li>
-                Maracujá com 2 recheios de Mousse
-              </li>
-
-              <li>
-                Mousse Branco e Preto com Morango
-              </li>
-
-              <li>
-                Brigadeiro com Cocada
-              </li>
-
-              <li>
-                Beijinho com Brigadeiro
-              </li>
-
-              <li>
-                Cocada com Mousse Branco e Morango
-              </li>
-
-              <li>
-                Doce de Leite com Mousse Branco Ninho
-              </li>
-
-              <li>
-                Abacaxi com Mousse e Ninho
-              </li>
-
-              <li>
-                Mousse de Limão com Mousse de Ninho
-              </li>
-
-              <li>
-                Mousse de Ninho com Mousse de Maracujá
-              </li>
-
-              <li>
-                Brigadeiro Preto com Brigadeiro de Maracujá
-              </li>
-
-              <li>
-                Mousse Branco com Bombom Ouro Branco
-              </li>
-
-              <li>
-                Abacaxi com Mousse Branco e Doce de Leite
-              </li>
-
-              <li>
-                Brigadeiro de Ninho com Mousse Branco e Morango
-              </li>
-
-              <li>
-                Meio Amargo
-                <small>
-                  Mousse trufado com Mousse de Chocolate
-                </small>
-              </li>
-
-            </ol>
-
-          </article>
-
-
-
-          <!-- SABORES NOBRES -->
-          <article class="card sabores-card">
-
-            <h3>
-              Nobres
-            </h3>
-
-            <ol start="23">
-
-              <li>
-                Trufa de Chocolate com Mousse de Ninho
-              </li>
-
-              <li>
-                Trufa de Chocolate Preto e Branco com Morango
-              </li>
-
-              <li>
-                Chocolate Branco Creme e Mousse de Chocolate
-              </li>
-
-              <li>
-                Trufa de Chocolate e Mousse de Chocolate com Gotas
-              </li>
-
-              <li>
-                Laka Oreo com Mousse Branco
-              </li>
-
-              <li>
-                Chocolate Branco com Mousse Branco
-              </li>
-
-              <li>
-                Trufa de Chocolate com Mousse Branco e Morango
-              </li>
-
-              <li>
-                Trufa de Chocolate com Mousse de Maracujá
-              </li>
-
-            </ol>
-
-
-            <div class="aviso">
-              Recheios com Nutella e nozes possuem
-              acréscimo no valor.
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         DOCINHOS
-    ========================== -->
-    <section
-      class="secao"
-      id="docinhos"
-    >
-
-      <div class="container">
-
-        <div class="titulo-secao">
-
-          <span>
-            Pequenos prazeres, grandes momentos
-          </span>
-
-          <h2>
-            Docinhos & Especiais
-          </h2>
-
-        </div>
-
-
-
-        <div class="grid-docinhos">
-
-          <!-- TRADICIONAIS -->
-          <article class="card">
-
-            <h3>
-              Docinhos Tradicionais
-            </h3>
-
-            <ul class="lista-docinhos">
-
-              <li>Brigadeiro</li>
-              <li>Moranguinho</li>
-              <li>Beijinho</li>
-              <li>Paçoquinha</li>
-              <li>Brigadeiro Branco</li>
-              <li>Brigadeiro de Ninho</li>
-              <li>Cajuzinho</li>
-
-            </ul>
-
-
-            <div class="precos-docinhos">
-
-              <div>
-                <strong>
-                  50 und — R$ 75,00
-                </strong>
-                <span>
-                  Até 2 sabores
-                </span>
-              </div>
-
-              <div>
-                <strong>
-                  100 und — R$ 150,00
-                </strong>
-                <span>
-                  Até 4 sabores
-                </span>
-              </div>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- ESPECIAIS -->
-          <article class="card">
-
-            <h3>
-              Docinhos Especiais
-            </h3>
-
-            <ul class="lista-docinhos">
-
-              <li>Ninho com Nutella</li>
-              <li>Churros</li>
-              <li>Brigadeiro de Maracujá</li>
-              <li>Palha Italiana de Brigadeiro</li>
-              <li>Palha Italiana de Ninho</li>
-              <li>Brigadeiro de Limão</li>
-
-              <li>
-                Brigadeiro com pingo de Nutella e castanha
-              </li>
-
-              <li>Oreo</li>
-
-            </ul>
-
-
-            <div class="precos-docinhos">
-
-              <div>
-                <strong>
-                  50 und — R$ 85,00
-                </strong>
-                <span>
-                  Até 2 sabores
-                </span>
-              </div>
-
-              <div>
-                <strong>
-                  100 und — R$ 170,00
-                </strong>
-                <span>
-                  Até 4 sabores
-                </span>
-              </div>
-
-            </div>
-
-          </article>
-
-
-
-          <!-- COLORIDOS -->
-          <article class="card">
-
-            <h3>
-              Coloridos ou com Carimbos
-            </h3>
-
-            <p>
-              Sabor Ninho
-            </p>
-
-
-            <div class="precos-docinhos">
-
-              <div>
-                <strong>
-                  50 und — R$ 80,00
-                </strong>
-              </div>
-
-              <div>
-                <strong>
-                  100 und — R$ 160,00
-                </strong>
-              </div>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         OUTRAS DELÍCIAS
-    ========================== -->
-    <section
-      class="secao secao-clara"
-      id="extras"
-    >
-
-      <div class="container">
-
-        <div class="titulo-secao">
-
-          <span>
-            Doces que tornam a vida mais doce
-          </span>
-
-          <h2>
-            Outras Delícias
-          </h2>
-
-        </div>
-
-
-        <div class="grid-produtos">
-
-          <article class="produto">
-
-            <div class="produto-icone">
-              🍓
-            </div>
-
-            <h3>
-              Bombom de Morango
-            </h3>
-
-            <strong>
-              R$ 300,00
-            </strong>
-
-            <span>
-              o cento
-            </span>
-
-          </article>
-
-
-          <article class="produto">
-
-            <div class="produto-icone">
-              🌰
-            </div>
-
-            <h3>
-              Bombom de Nozes
-            </h3>
-
-            <strong>
-              R$ 320,00
-            </strong>
-
-            <span>
-              o cento
-            </span>
-
-          </article>
-
-
-          <article class="produto">
-
-            <div class="produto-icone">
-              🧁
-            </div>
-
-            <h3>
-              Cupcake
-            </h3>
-
-            <strong>
-              R$ 4,00
-            </strong>
-
-            <span>
-              unidade
-            </span>
-
-          </article>
-
-
-          <article class="produto">
-
-            <div class="produto-icone">
-              🎁
-            </div>
-
-            <h3>
-              Bem-casado
-            </h3>
-
-            <strong>
-              R$ 4,00
-            </strong>
-
-            <span>
-              unidade
-            </span>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         INFORMAÇÕES
-    ========================== -->
-    <section
-      class="secao"
-      id="informacoes"
-    >
-
-      <div class="container">
-
-        <div class="titulo-secao">
-
-          <span>
-            Antes de fazer sua encomenda
-          </span>
-
-          <h2>
-            Informações Importantes
-          </h2>
-
-        </div>
-
-
-        <div class="grid-informacoes">
-
-          <article class="info-card">
-
-            <div class="info-icone">
-              50%
-            </div>
-
-            <h3>
-              Confirmação da encomenda
-            </h3>
-
-            <p>
-              A encomenda é confirmada mediante
-              pagamento de 50% do valor total.
-            </p>
-
-          </article>
-
-
-          <article class="info-card">
-
-            <div class="info-icone">
-              3
-            </div>
-
-            <h3>
-              Antecedência
-            </h3>
-
-            <p>
-              Faça sua encomenda com no mínimo
-              3 dias de antecedência.
-            </p>
-
-          </article>
-
-
-          <article class="info-card">
-
-            <div class="info-icone">
-              $
-            </div>
-
-            <h3>
-              Formas de pagamento
-            </h3>
-
-            <p>
-              Pix, dinheiro e cartão de crédito
-              on-line com taxa.
-            </p>
-
-          </article>
-
-
-          <article class="info-card">
-
-            <div class="info-icone">
-              !
-            </div>
-
-            <h3>
-              Desistência
-            </h3>
-
-            <p>
-              Em caso de desistência,
-              o valor total do produto não é devolvido.
-            </p>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- =========================
-         CHAMADA FINAL
-    ========================== -->
-    <section class="chamada-final">
-
-      <div class="container chamada-container">
-
-        <img
-          src="assets/logo.png"
-          alt="Logo Doce Sabor"
-        >
-
-
-        <div>
-
-          <span>
-            Feitos com amor para você
-          </span>
-
-          <h2>
-            Peça a sua doçura!
-          </h2>
-
-          <p>
-            Entre em contato com a Elizângela
-            e consulte disponibilidade para sua data.
-          </p>
-
-        </div>
-
-
-        <a
-          href="https://wa.me/5531999408195?text=Olá!%20Gostaria%20de%20fazer%20uma%20encomenda%20na%20Doce%20Sabor."
-          target="_blank"
-          class="botao botao-principal"
-        >
-          Fazer pedido
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-
-  <!-- =========================
-       WHATSAPP FLUTUANTE
-  ========================== -->
-  <a
-    href="https://wa.me/5531999408195?text=Olá!%20Vi%20o%20cardápio%20da%20Doce%20Sabor."
-    target="_blank"
-    class="whatsapp"
-    aria-label="Falar pelo WhatsApp"
-  >
-    ☎
-  </a>
-
-
-
-  <!-- =========================
-       RODAPÉ
-  ========================== -->
-  <footer>
-
-    <div class="container footer-container">
-
-      <img
-        src="assets/logo.png"
-        alt="Logo Doce Sabor"
-      >
-
-      <div>
-
-        <strong>
-          Doce Sabor
-        </strong>
-
-        <span>
-          Confeitaria por Elizângela Freitas
-        </span>
-
-      </div>
-
-
-      <div class="footer-contato">
-
-        <a
-          href="https://www.instagram.com/elizangela_freitas_doce_sabor_/"
-          target="_blank"
-        >
-          @elizangela_freitas_doce_sabor_
-        </a>
-
-        <a
-          href="https://wa.me/5531999408195"
-          target="_blank"
-        >
-          (31) 99940-8195
-        </a>
-
-      </div>
-
     </div>
+  </section>
 
+  <section id="docinhos">
+    <div class="titulo"><h2>Docinhos <span class="script">&amp;</span> Especiais</h2><p>Pequenos prazeres, grandes momentos</p></div>
+    <div id="listaDocinhos"></div>
+  </section>
 
-    <p class="copyright">
-      Mais que doces, momentos especiais ♥
-    </p>
+  <section id="outras">
+    <div class="titulo"><h2>Outras <span class="script">Delícias</span></h2></div>
+    <div class="grade" id="listaOutras"></div>
+  </section>
 
-  </footer>
+  <section id="info">
+    <div class="titulo"><h2><span class="script">Informações</span></h2></div>
+    <div class="info">
+      <div><span class="ic">📝</span><span>Encomendas confirmadas mediante o pagamento de <b>50% do valor total</b>.</span></div>
+      <div><span class="ic">📅</span><span>Pedidos com, no mínimo, <b>3 dias de antecedência</b>.</span></div>
+      <div><span class="ic">💳</span><span>Aceitamos <b>Pix, dinheiro e cartão de crédito on-line</b> (com taxa).</span></div>
+      <div class="aviso"><span class="ic">❗</span><span>Em caso de desistência, o valor do sinal não será devolvido.</span></div>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <span class="script">Peça a sua doçura!</span>
+  Doce Sabor · Confeitaria por Elizângela Freitas<br>Mais que doces, momentos especiais
+</footer>
 
+<div class="barra" id="barra">
+  <span id="barraTxt"></span>
+  <button class="btn" onclick="abrirPedido()">Ver pedido</button>
+</div>
 
-  <!-- JAVASCRIPT -->
-  <script src="script.js"></script>
+<div class="modal" id="mEscolha"><div class="caixa">
+  <button class="fechar" onclick="fechar('mEscolha')">×</button>
+  <h3 id="escTitulo"></h3>
+  <div id="escCorpo"></div>
+  <div class="acoes"><button class="btn btn-wpp" id="escOk">Adicionar ao pedido</button></div>
+</div></div>
 
+<div class="modal" id="mPedido"><div class="caixa">
+  <button class="fechar" onclick="fechar('mPedido')">×</button>
+  <h3>Seu pedido</h3>
+  <div id="itens"></div>
+  <div class="total"><span>Total estimado</span><span id="total"></span></div>
+  <label for="nome">Seu nome</label>
+  <input id="nome" placeholder="Nome completo">
+  <label for="data">Data da retirada/entrega</label>
+  <input id="data" type="date">
+  <label for="tema">Tema ou observações</label>
+  <textarea id="tema" rows="2" placeholder="Ex.: tema Safari, escrita no bolo, cores..."></textarea>
+  <p class="obs">Pedidos com no mínimo 3 dias de antecedência. A encomenda é confirmada com 50% do valor. O valor final é confirmado pela confeitaria no WhatsApp.</p>
+  <div class="acoes">
+    <button class="btn btn-sec" onclick="fechar('mPedido')">Continuar escolhendo</button>
+    <button class="btn btn-wpp" onclick="enviar()">Enviar pelo WhatsApp</button>
+  </div>
+</div></div>
+
+<script>
+/* =========================================================
+   ✏️  PARA ATUALIZAR O CARDÁPIO, EDITE SÓ ESTA PARTE
+   ========================================================= */
+const WHATSAPP = "5531999408195";
+
+const BOLOS = [
+  { id:"trad", nome:"Bolos Redondos", sub:"Sabores tradicionais", foto:"img/bolo-tradicional.jpg", sabores:"trad",
+    opcoes:[ ["15 fatias","aro 15 cm",165], ["25 fatias","aro 20 cm",220], ["40 fatias","aro 25 cm",270], ["60 fatias","aro 30 cm",375] ] },
+  { id:"nobre", nome:"Bolos Redondos", sub:"Sabores nobres", foto:"img/bolo-nobre.jpg", sabores:"nobre", selo:"Valor incluso com tema",
+    opcoes:[ ["15 fatias","aro 15 cm",180], ["25 fatias","aro 20 cm",250], ["40 fatias","aro 25 cm",310], ["60 fatias","aro 30 cm",430] ] },
+  { id:"ret", nome:"Bolos Retangulares", sub:"Sabores tradicionais", foto:"img/hero.jpg", sabores:"trad", tema:25, selo:"Com tema + R$ 25,00",
+    opcoes:[ ["8 a 10 fatias","",100], ["20 a 30 fatias","",230], ["40 a 50 fatias","",300], ["80 a 100 fatias","",530] ] },
+  { id:"andar", nome:"Bolo de Andar", sub:"Para grandes celebrações", foto:"img/bolo-andar.jpg", sabores:"todos",
+    opcoes:[ ["40 pessoas","",350], ["60 pessoas","",460] ] },
+];
+
+const SABORES_TRAD = ["Leite Ninho com Morango","Cocada com Mousse Branco e Abacaxi","Leite Ninho, 2 recheios de mousse de ninho","Brigadeiro Branco com Mousse e Morango","Brigadeiro Preto com Mousse de Chocolate","Napolitano (mousse de morango e mousse de ninho)","Prestígio (cocada com mousse de chocolate)","Leite Ninho com Brigadeiro Preto e Morango","Maracujá, 2 recheios de mousse","Mousse Branco e Preto com Morango","Brigadeiro com Cocada","Beijinho com Brigadeiro","Cocada com Mousse Branco e Morango","Doce de Leite com Mousse Branco Ninho","Abacaxi com Mousse e Ninho","Mousse de Limão com Mousse de Ninho","Mousse de Ninho com Mousse de Maracujá","Brigadeiro Preto com Brigadeiro de Maracujá","Mousse Branco com Ouro Branco Bombom","Abacaxi com Mousse Branco e Doce de Leite","Brigadeiro de Ninho com Mousse Branco e Morango","Meio Amargo (mousse trufado com mousse chocolate)"];
+
+const SABORES_NOBRES = ["Trufa de Chocolate com Mousse de Ninho","Trufa de Chocolate Preto e Branco com Morango","Chocolate Branco Creme e Mousse de Chocolate","Trufa de Chocolate e Mousse Chocolate com Gotas","Laka Oreo com Mousse Branco","Chocolate Branco com Mousse Branco","Trufa de Chocolate com Mousse Branco e Morango","Trufa de Chocolate com Mousse de Maracujá"];
+
+const DOCINHOS = [
+  { id:"dtrad", nome:"Docinhos Tradicionais", foto:"img/docinhos.jpg",
+    sabores:["Brigadeiro","Moranguinho","Beijinho","Paçoquinha","Brigadeiro Branco","Brigadeiro de Ninho","Cajuzinho"],
+    opcoes:[ ["50 unidades","até 2 sabores",85,2], ["100 unidades","até 4 sabores",170,4] ] },
+  { id:"desp", nome:"Docinhos Especiais", foto:"img/especiais.jpg",
+    sabores:["Ninho com Nutella","Churros","Brigadeiro de Maracujá","Palha Italiana de Brigadeiro","Palha Italiana de Ninho","Brigadeiro de Limão","Brigadeiro com palha de Nutella e castanha","Oreo"],
+    opcoes:[ ["50 unidades","",92.5,2], ["100 unidades","",185,4] ] },
+  { id:"dcol", nome:"Coloridos ou com Carimbos", foto:"img/coloridos.jpg",
+    sabores:["Ninho"],
+    opcoes:[ ["50 unidades","sabor Ninho",87.5,1], ["100 unidades","sabor Ninho",175,1] ] },
+];
+
+const OUTRAS = [
+  { nome:"Bombom de Morango", foto:"img/bombom-morango.jpg", preco:300, unidade:"o cento" },
+  { nome:"Bombom de Nozes",   foto:"img/bombom-nozes.jpg",   preco:320, unidade:"o cento" },
+  { nome:"Cupcake",           foto:"img/cupcake.jpg",        preco:4,   unidade:"unidade" },
+  { nome:"Bem-casado",        foto:"img/bem-casado.jpg",     preco:4,   unidade:"unidade" },
+];
+/* ========================================================= */
+
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $ = id => document.getElementById(id);
+let carrinho = [];
+
+$("lnkWpp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Vim pelo cardápio digital da Doce Sabor 💕")}`;
+
+$("listaBolos").innerHTML = BOLOS.map((b,i)=>`
+  <div class="card">
+    <img class="foto" src="${b.foto}" alt="${b.nome}" loading="lazy">
+    <div class="corpo">
+      <h3>${b.nome}</h3><div class="sub">${b.sub}</div>
+      ${b.opcoes.map((o,j)=>`
+        <div class="linha">
+          <div class="desc">${o[0]}<small>${o[1]}</small></div>
+          <div class="direita"><span class="preco">${brl(o[2])}</span>
+          <button class="add" aria-label="Adicionar" onclick="escolherBolo(${i},${j})">+</button></div>
+        </div>`).join("")}
+      ${b.selo?`<span class="selo">${b.selo}</span>`:""}
+    </div>
+  </div>`).join("");
+
+const num = n => String(n).padStart(2,"0");
+$("sabTrad").innerHTML = SABORES_TRAD.map((s,i)=>`<li><b>${num(i+1)}</b>${s}</li>`).join("");
+$("sabNob").innerHTML = SABORES_NOBRES.map((s,i)=>`<li><b>${num(i+1+SABORES_TRAD.length)}</b>${s}</li>`).join("");
+
+$("listaDocinhos").innerHTML = DOCINHOS.map((d,i)=>`
+  <div class="card">
+    <img class="foto" src="${d.foto}" alt="${d.nome}" loading="lazy">
+    <div class="corpo">
+      <h3>${d.nome}</h3>
+      <ul class="lista-docinhos">${d.sabores.map(s=>`<li>${s}</li>`).join("")}</ul>
+      ${d.opcoes.map((o,j)=>`
+        <div class="linha">
+          <div class="desc">${o[0]}<small>${o[1]}</small></div>
+          <div class="direita"><span class="preco">${brl(o[2])}</span>
+          <button class="add" aria-label="Adicionar" onclick="escolherDocinho(${i},${j})">+</button></div>
+        </div>`).join("")}
+    </div>
+  </div>`).join("");
+
+$("listaOutras").innerHTML = OUTRAS.map((o,i)=>`
+  <div class="mini">
+    <img src="${o.foto}" alt="${o.nome}" loading="lazy">
+    <h3>${o.nome}</h3>
+    <span class="preco">${brl(o.preco)}</span><small>${o.unidade}</small>
+    <button class="add" aria-label="Adicionar" onclick="escolherOutra(${i})">+</button>
+  </div>`).join("");
+
+function abrir(id){ $(id).classList.add("on"); }
+function fechar(id){ $(id).classList.remove("on"); }
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) m.classList.remove("on"); }));
+
+function opcoesSabor(tipo){
+  const t = SABORES_TRAD.map((s,i)=>`<option>${num(i+1)} · ${s}</option>`).join("");
+  const n = SABORES_NOBRES.map((s,i)=>`<option>${num(i+1+SABORES_TRAD.length)} · ${s}</option>`).join("");
+  if(tipo==="trad") return t;
+  if(tipo==="nobre") return n;
+  return `<optgroup label="Tradicionais">${t}</optgroup><optgroup label="Nobres">${n}</optgroup>`;
+}
+
+function escolherBolo(i,j){
+  const b = BOLOS[i], o = b.opcoes[j];
+  $("escTitulo").textContent = `${b.nome} · ${o[0]}`;
+  $("escCorpo").innerHTML = `
+    <p>${b.sub} ${o[1]?"· "+o[1]:""} · <b>${brl(o[2])}</b></p>
+    <label for="selSabor">Sabor</label>
+    <select id="selSabor">${opcoesSabor(b.sabores)}</select>
+    ${b.tema?`<label class="chips" style="margin-top:12px"><label><input type="checkbox" id="chkTema"> Com tema (+ ${brl(b.tema)})</label></label>`:""}`;
+  $("escOk").onclick = ()=>{
+    const temTema = b.tema && $("chkTema").checked;
+    addItem(`${b.nome} (${b.sub}) – ${o[0]}${o[1]?" / "+o[1]:""}${temTema?" – com tema":""}\n   Sabor: ${$("selSabor").value}`, o[2]+(temTema?b.tema:0));
+    fechar("mEscolha");
+  };
+  abrir("mEscolha");
+}
+
+function escolherDocinho(i,j){
+  const d = DOCINHOS[i], o = d.opcoes[j], max = o[3];
+  $("escTitulo").textContent = `${d.nome} · ${o[0]}`;
+  $("escCorpo").innerHTML = `
+    <p><b>${brl(o[2])}</b> · escolha até ${max} sabor${max>1?"es":""}</p>
+    <div class="chips">${d.sabores.map(s=>`<label><input type="checkbox" value="${s}" class="chkSab">${s}</label>`).join("")}</div>`;
+  const chks = [...document.querySelectorAll(".chkSab")];
+  if(chks.length===1) chks[0].checked = true;
+  chks.forEach(c=>c.addEventListener("change",()=>{
+    if(chks.filter(x=>x.checked).length>max){ c.checked=false; alertaSuave(`Máximo de ${max} sabores nesse pacote.`); }
+  }));
+  $("escOk").onclick = ()=>{
+    const sel = chks.filter(c=>c.checked).map(c=>c.value);
+    if(!sel.length){ alertaSuave("Escolha pelo menos 1 sabor."); return; }
+    addItem(`${d.nome} – ${o[0]}\n   Sabores: ${sel.join(", ")}`, o[2]);
+    fechar("mEscolha");
+  };
+  abrir("mEscolha");
+}
+
+function escolherOutra(i){
+  const o = OUTRAS[i], cento = o.unidade==="o cento";
+  $("escTitulo").textContent = o.nome;
+  $("escCorpo").innerHTML = `
+    <p><b>${brl(o.preco)}</b> ${o.unidade}</p>
+    <label for="qtd">${cento?"Quantidade de centos":"Quantidade de unidades"}</label>
+    <input id="qtd" type="number" min="1" value="${cento?1:10}">`;
+  $("escOk").onclick = ()=>{
+    const q = Math.max(1,parseInt($("qtd").value)||1);
+    addItem(`${o.nome} – ${cento? q*100+" unidades" : q+" unidades"}`, q*o.preco);
+    fechar("mEscolha");
+  };
+  abrir("mEscolha");
+}
+
+function alertaSuave(msg){
+  let p = $("escCorpo").querySelector(".obs.alerta");
+  if(!p){ p=document.createElement("p"); p.className="obs alerta"; p.style.color="#b04a3a"; $("escCorpo").appendChild(p); }
+  p.textContent = msg;
+}
+
+function addItem(texto,valor){ carrinho.push({texto,valor}); atualizar(); }
+function remover(i){ carrinho.splice(i,1); atualizar(); if(!carrinho.length) fechar("mPedido"); }
+
+function atualizar(){
+  const tot = carrinho.reduce((s,x)=>s+x.valor,0);
+  $("barra").classList.toggle("on", carrinho.length>0);
+  $("barraTxt").textContent = `${carrinho.length} ${carrinho.length===1?"item":"itens"} · ${brl(tot)}`;
+  $("itens").innerHTML = carrinho.map((x,i)=>`
+    <div class="item-carrinho"><span>${x.texto.replace(/\n/g,"<br>")}<br><b>${brl(x.valor)}</b></span>
+    <button onclick="remover(${i})">remover</button></div>`).join("");
+  $("total").textContent = brl(tot);
+}
+
+function abrirPedido(){
+  const min = new Date(); min.setDate(min.getDate()+3);
+  $("data").min = min.toISOString().slice(0,10);
+  abrir("mPedido");
+}
+
+function enviar(){
+  const tot = carrinho.reduce((s,x)=>s+x.valor,0);
+  const d = $("data").value;
+  let msg = "Olá! Gostaria de fazer uma encomenda pelo cardápio digital 💕\n\n";
+  carrinho.forEach((x,i)=>{ msg += `${i+1}. ${x.texto}\n   ${brl(x.valor)}\n`; });
+  msg += `\n*Total estimado: ${brl(tot)}*\n`;
+  if($("nome").value.trim()) msg += `\nNome: ${$("nome").value.trim()}`;
+  if(d) msg += `\nData: ${d.split("-").reverse().join("/")}`;
+  if($("tema").value.trim()) msg += `\nObservações: ${$("tema").value.trim()}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+</script>
 </body>
 </html>
-
