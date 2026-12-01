@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/logo.jpg" alt="Doce Sabor – Confeitaria por Elizângela Freitas" width="220">
+<img src="https://raw.githubusercontent.com/Docesaboor/Docesaboor/main/img/logo.jpg" alt="Doce Sabor – Confeitaria por Elizângela Freitas" width="220">
 
 # Doce Sabor 🍰
 ### Confeitaria por Elizângela Freitas
